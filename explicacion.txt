@@ -34,3 +34,17 @@ varias "cajas" (casilleros) para poner "fichas" (los resultados de los cálculos
     La siguiente irá de 15 a 20.
     Y la siguiente de 20 a 25.
 -la lisata: Es la lista que dice cuántas fichas hay en cada caja, en orden.
+  -2 fichas en la primera caja (la de los "súper pequeños", < 10).
+  -8 fichas en la caja que va de 10 a 15.
+   15 fichas en la caja que va de 15 a 20.
+   9 fichas en la caja que va de 20 a 25.
+   3 fichas en la última caja (la de los "súper grandes", > 25)
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+data AB a=Hoja a |  Bin (AB a) a (AB a)
+
+foldAB:: (b->b)->(b->a->b->b)-> AB a ->b    "pero que significa el (b->b); ponele imaginate yo quiero que el arbol se guarde en una lista y el arbol son int" entonce "foldAB:: (b->b)->(b->a->b->b)-> AB INT ->[INT]" con "AB INT ->[INT]" ya sabemos que el arbol es int y la respuesta final es int, pero que pasa con los otros dos? "(b->b)->(b->a->b->b)" primero por ejemplo agarremos este "(b->b)" yo se que el resultado final tiene que ser "[INT]" y era de tipo b asi que "(b->[INT])" y tambie(tipo lo pongo primero ya que el resultado de esta que seria ese int es lo que se va a dejar a lo ultimo) entonces seria ([INT]->[INT])  esto lo que significa es: en foldAB van a entrar varias cosas con las que se va a poder operar y una cosa de la que se va a poder operar va a ser con esta cosa que es una funcion (en generarl es una funcion que entra una cosa [int] y sale otra cosa [int])                                                                                       
+foldAB fh fb (AB Hoja a)= fh a
+foldAB fh fb (AB Bin i v d)= fb (foldAB fh fb i) v (foldAB fh fb d) 

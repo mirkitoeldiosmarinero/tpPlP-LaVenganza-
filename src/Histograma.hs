@@ -45,12 +45,12 @@ listaAgregaCeros::Int->[Int]
 listaAgregaCeros n= [0 | x <- [1..n]]
 
 vacio :: Int -> (Float, Float) -> Histograma
-vacio n (l, u) = Histograma l u (listaAgregaCeros (n+2))
+vacio n (l, u) = Histograma l ((u-l)/(fromIntegral n)) (listaAgregaCeros (n+2))
 
 ----------------------------------------------4)
 -- | Agrega un valor al histograma.
 agregar' :: Float -> Histograma -> [Int]
-agregar' x (Histograma prim seg list)=(recr (\a listC rec-> \y-> if x<=(prim+y)||null listC then (a+1):listC else a:rec (y+seg) ) (const[]) list  )  0
+agregar' x (Histograma prim seg list)=(recr (\a listC rec-> \y-> if x<(prim+y)||null listC then (a+1):listC else a:rec (y+seg) ) (const[]) list)  0
 
 agregar :: Float -> Histograma -> Histograma 
 agregar x (Histograma prim seg list)=Histograma prim seg (agregar' x (Histograma prim seg list))
@@ -59,11 +59,10 @@ agregar x (Histograma prim seg list)=Histograma prim seg (agregar' x (Histograma
 
 -- | Arma un histograma a partir de una lista de números reales con la cantidad de casilleros y rango indicados.
 histograma' :: Int -> (Float, Float) -> [Float] -> [Int]
-histograma' n (a,b) xs = (recr (\x cola rec-> \ y -> if null cola then (agregar' x y) else rec (Histograma a b (agregar' x y))  ) (const[]) xs ) (vacio n (a,b))
+histograma' n (a,b) xs = (recr (\x cola rec-> \ y -> if (null cola) then (agregar' x y) else rec (Histograma a ((b-a)/(fromIntegral n)) (agregar' x y))  ) (const[]) xs ) (vacio n (a,b))
 
 histograma :: Int -> (Float, Float) -> [Float] -> Histograma
-histograma n (a,b) xs =Histograma a b (histograma' n (a,b) xs )
-
+histograma n (a,b) xs =Histograma a ((b-a)/(fromIntegral n)) (histograma' n (a,b) xs )
 
 
 
@@ -109,7 +108,7 @@ sumaFod::[Int]->Int
 sumaFod l= foldr (+) 0 l
 
 casillerosPorcentaje::Histograma->[Float]
-casillerosPorcentaje (Histograma ini10 fin5 lis)=foldr (\a rec -> \y-> ((a/y)*100):rec y ) (\a->[]) (map fromIntegral lis) (fromIntegral (sumaFod lis))
+casillerosPorcentaje (Histograma ini10 fin5 lis)=foldr (\a rec -> \y-> if a==0 then (0:rec y) else ((a/y)*100):rec y ) (\a->[]) (map fromIntegral lis) (fromIntegral (sumaFod lis))
 
 --data Histograma = Histograma Float Float [Int]   deriving (Show, Eq)
 
