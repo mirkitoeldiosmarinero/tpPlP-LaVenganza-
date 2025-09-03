@@ -1,0 +1,36 @@
+calculadora normal= 2 + 2, siempre te dirá 4.  
+calculadora rara=  "Estoy pensando en un número que está entre 4 y 6" -> 4 ~ 6   /// el número real podría ser 5, pero también podría ser 4.5, o 5.8, o 4.1
+    -Es muy probable que la pelota caiga cerca del centro (cerca del 5)
+    -Es menos probable que caiga justo en los bordes (cerca del 4 o del 6).
+    -Casi nunca (solo 5 de cada 100 lanzamientos) caerá fuera del blanco.
+
+--ejempplo mas jodido: "10 ~ 20 + 100 ~ 110" (segun chat) agarra y los pone entre parentesis y ahi saca 2 aproximacciones "(10 ~ 20) + (100 ~ 110)"
+ --Primer Intento: Lanza una pelotita al blanco 10 ~ 20 y saca, por ejemplo, 15. Lanza otra al blanco 100 ~ 110 y saca 108. El resultado es 15 + 108 = 123   
+ --despues con un random se eligen numeros aleatoreos y se hace lo de arriba muchas veces con numero distintos
+ ---Después de hacer esto 10,000 veces, tenemos un montón de resultados diferentes (123, 115, 128, 120, 118, etc.). ¿Cómo sabemos cuál es la respuesta "más probable"?
+    -Caja 1: Resultados entre 110 y 115.
+    -Caja 2: Resultados entre 115 y 120.
+    -Caja 3: Resultados entre 120 y 125.
+    -....
+ -Al final, miramos las cajas. La caja con más fichas nos dice cuál fue el rango de resultados más común.
+
+----------------------------------------
+otro ejemplo:
+ "10000 * 0.7~0.8 + 2000~5000"
+-Un número fijo: 10000. Este nunca cambia.
+-Una adivinanza pequeña: 0.7 ~ 0.8. Es un blanco muy preciso.
+-Una adivinanza grande: 2000 ~ 5000. ¡Este es un blanco enorme!
+
+(despues igual que lo de arriba)
+--------------------------------------------
+
+data Histograma = Histograma Float Float [Int] 
+--Histograma 10.0 5.0 [2, 8, 15, 9, 3]
+
+varias "cajas" (casilleros) para poner "fichas" (los resultados de los cálculos)
+-el primer float: Qué significa en fácil: La primera caja de nuestro marcador es especial, es para los números "súper pequeños" que vienen desde el infinito negativo (-inf). Esta instrucción nos dice dónde empieza la primera caja normal.  /// En nuestro ejemplo (10.0): La primera caja normal empieza en el número 10. La caja anterior es para todo lo que sea menor que 10.
+-el segundo float: Qué significa en fácil: Esto nos dice qué tan anchas son todas las cajas normales. Todas miden lo mismo para que sea justo.
+    Si la primera caja normal empieza en 10, entonces va de 10 a 15.
+    La siguiente irá de 15 a 20.
+    Y la siguiente de 20 a 25.
+-la lisata: Es la lista que dice cuántas fichas hay en cada caja, en orden.
